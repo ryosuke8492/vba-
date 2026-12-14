@@ -1,0 +1,25 @@
+資料の構成案（Git用のMarkdown）
+
+docs/
+  README.md            目的、前提（3.1.1＋RPL）、案1・案2の比較の観点
+  01_architecture.md   層構成とモジュールの関係図
+  02_structures.md     rtentry、radix_node（作成済み）＋ struct route を追加
+  03_functions.md      関連する関数の一覧
+  04_sequences.md      主要なシーケンス図
+  05_nexthop_usage.md  次ホップを読み書きしている箇所の一覧（判断の核）
+  06_options.md        案1・案2の比較
+
+GitHubはMermaidの図をそのまま表示できるので、シーケンス図やアーキテクチャ図はMermaidで書くと、図とソースを一緒に管理できます。
+
+03 関数一覧に入れる候補
+
+3.1.1の名前は私の記憶によるものなので、grepで実在を確認してください。
+
+層	ファイル	関数
+radix	net/radix.c	rn_match、rn_addroute、rn_delete、rn_walktree
+経路表	net/route.c	rtalloc、rtalloc1、rtfree、rtrequest、rtrequest1、rt_setgate、rtredirect、rtinit、rt_timer_*
+ルーティングソケット	net/rtsock.c	route_output、rt_missmsg、rt_newaddrmsg
+IPv6転送・送信	netinet6/ip6_forward.c、ip6_output.c	ip6_forward、ip6_output
+近隣（ND）	netinet6/nd6.c	nd6_output、nd6_rtrequest、nd6_lookup、nd6_cache_lladdr
+RPL	独自	経路を追加・変更・削除している関数（rtrequest でgrepする）
+
